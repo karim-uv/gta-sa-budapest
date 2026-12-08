@@ -1,13 +1,15 @@
 # Gangster Néni: Budapest
 
-Third-person open-world driving comedy in Unity 6.3 LTS (6000.3.30f1, URP), set in the real Budapest using **streamed** Google Photorealistic 3D Tiles via Cesium for Unity. Built live for the Devin × Unity meetup, Budapest, 8 Dec 2026. SA-style parody with original assets only — see `ASSETS.md`.
+Third-person open-world driving comedy in Unity 6.6 (6000.6.12f1, URP), set in the real Budapest using **streamed** Google Photorealistic 3D Tiles via Cesium for Unity. Built live for the Devin × Unity meetup, Budapest, 8 Dec 2026. SA-style parody with original assets only — see `ASSETS.md`.
 
-## Run
-1. Unity Hub → open this folder with **6000.3.30f1**.
-2. Put your Cesium ion token in `cesium_token.txt` at the project root (git-ignored) or set env `CESIUM_ION_TOKEN`. For player builds also copy it to `Assets/GangsterNeni/Resources/CesiumToken.txt` (git-ignored).
-3. `Tools > Gangster Neni > Build World` (regenerates `Assets/Scenes/Budapest.unity`, URP asset, layers, mission asset). Press Play.
-4. Builds: `Tools > Gangster Neni > Build Mac (Mono)` / `Build Windows`, or batch:
-   `Unity -batchmode -quit -projectPath . -executeMethod GangsterNeni.EditorTools.BuildWorld.Build`
+## Run on Mac (5 steps)
+1. `git lfs install && git clone https://github.com/karim-uv/gta-sa-budapest && cd gta-sa-budapest && git lfs pull`
+2. Token: `echo "YOUR_CESIUM_ION_TOKEN" > cesium_token.txt` in the project root (git-ignored, never commit it). The token needs access to asset 2275207 (Google Photorealistic 3D Tiles) in your Cesium ion account.
+3. Unity Hub → Add → this folder → open with **6000.6.12f1**. First import takes a few minutes. If prompted: "Gsplat URP Feature" → Yes; "Input System backend" → Enable & Restart.
+4. `Tools > Gangster Neni > Build World` (regenerates `Assets/Scenes/Budapest.unity`), then open that scene and press **Play**. Click the Game view to capture mouse/keyboard.
+5. Optional build: `Tools > Gangster Neni > Build Mac (Mono)`; for a player build also copy the token to `Assets/GangsterNeni/Resources/CesiumToken.txt` (git-ignored).
+
+No tiles? It falls back to visible OSM roads + flat Danube; F9 toggles road overlay. Controls are in `DEMO.md` (F10 shows help in game).
 
 ## Architecture
 - Fixed georeference origin 47.5173 N, 19.0446 E, 148 m (`Geo.cs`); never moved at runtime.

@@ -14,3 +14,6 @@ Pre-flight: token in `cesium_token.txt` (project root, git-ignored) or env `CESI
 | 2:50 | **MISSION PASSED!** | |
 
 Keys: F1–F6 fast travel · F7 fidelity Low/High/Showcase · F9 roads · F10 help · Esc pause · Tab weapon (snowballs / chimney-cake bazooka).
+
+**Stage backup: Auto Demo.** `Tools > Gangster Neni > Play Auto Demo` (or press **F11** in Play mode) plays the whole "Cukor" mission hands-free, from the carjack to MISSION PASSED (about 90 s). Use it if keyboard input fails on stage.
+

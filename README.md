@@ -9,6 +9,8 @@ Third-person open-world driving comedy in Unity 6.6 (6000.6.12f1, URP), set in t
 4. `Tools > Gangster Neni > Build World` (regenerates `Assets/Scenes/Budapest.unity`), then open that scene and press **Play**. Click the Game view to capture mouse/keyboard.
 5. Optional build: `Tools > Gangster Neni > Build Mac (Mono)`; for a player build also copy the token to `Assets/GangsterNeni/Resources/CesiumToken.txt` (git-ignored).
 
+**Stage backup: Auto Demo.** `Tools > Gangster Neni > Play Auto Demo` (or press **F11** in Play mode) plays the whole "Cukor" mission hands-free, from the carjack to MISSION PASSED (about 90 s). Use it if keyboard input fails on stage.
+
 No tiles? It falls back to visible OSM roads + flat Danube; F9 toggles road overlay. Controls are in `DEMO.md` (F10 shows help in game).
 
 ## Architecture

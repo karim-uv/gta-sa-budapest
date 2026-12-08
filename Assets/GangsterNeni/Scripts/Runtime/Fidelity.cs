@@ -15,11 +15,11 @@ namespace GangsterNeni
             if (ts)
             {
                 ts.maximumScreenSpaceError = p == FidelityPreset.Low ? 24 : p == FidelityPreset.High ? 16 : 10;
-                ts.maximumSimultaneousTileLoads = p == FidelityPreset.Low ? 12 : 24;
+                ts.maximumSimultaneousTileLoads = (uint)(p == FidelityPreset.Low ? 12 : 24);
                 ts.preloadAncestors = true;
                 ts.preloadSiblings = p != FidelityPreset.Low;
                 ts.forbidHoles = false;
-                ts.loadingDescendantLimit = 20;
+                ts.loadingDescendantLimit = 20u;
                 ts.maximumCachedBytes = 1024L * 1024 * 1024;
                 ts.enableFogCulling = true;
                 ts.enforceCulledScreenSpaceError = true;

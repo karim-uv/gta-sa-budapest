@@ -160,22 +160,36 @@ namespace GangsterNeni
         static Mouse M => Mouse.current;
         static Gamepad G => Gamepad.current;
         public static bool Blocked;
+        static bool LegacyMouseDown(int b) { try { return Input.GetMouseButtonDown(b); } catch { return false; } }
         public static bool AutoOn, AutoNitro, AutoInteract; public static float AutoThrottle, AutoSteer;
-        public static bool Key(Key k) => !Blocked && K != null && K[k].isPressed;
-        public static bool Down(Key k) => !Blocked && K != null && K[k].wasPressedThisFrame;
-        public static bool DownRaw(Key k) => K != null && K[k].wasPressedThisFrame;
+        static readonly Dictionary<Key, KeyCode> map = new Dictionary<Key, KeyCode>();
+        static KeyCode KC(Key k)
+        {
+            if (map.TryGetValue(k, out var c)) return c;
+            string n = k.ToString();
+            if (k == UnityEngine.InputSystem.Key.Enter) n = "Return";
+            else if (n.StartsWith("Digit")) n = "Alpha" + n.Substring(5);
+            else if (n.EndsWith("Arrow")) n = n.Substring(0, n.Length - 5) + "Arrow";
+            if (!System.Enum.TryParse(n, out c)) c = KeyCode.None;
+            map[k] = c; return c;
+        }
+        static bool LegacyKey(Key k) { try { var c = KC(k); return c != KeyCode.None && Input.GetKey(c); } catch { return false; } }
+        static bool LegacyDown(Key k) { try { var c = KC(k); return c != KeyCode.None && Input.GetKeyDown(c); } catch { return false; } }
+        static bool Raw(Key k) => (K != null && K[k].isPressed) || LegacyKey(k);
+        public static bool Key(Key k) => !Blocked && Raw(k);
+        public static bool Down(Key k) => !Blocked && ((K != null && K[k].wasPressedThisFrame) || LegacyDown(k));
+        public static bool DownRaw(Key k) => (K != null && K[k].wasPressedThisFrame) || LegacyDown(k);
         public static Vector2 Move
         {
             get
             {
                 if (Blocked) return Vector2.zero;
                 Vector2 v = Vector2.zero;
-                if (K != null)
                 {
-                    if (K.wKey.isPressed || K.upArrowKey.isPressed) v.y += 1;
-                    if (K.sKey.isPressed || K.downArrowKey.isPressed) v.y -= 1;
-                    if (K.dKey.isPressed || K.rightArrowKey.isPressed) v.x += 1;
-                    if (K.aKey.isPressed || K.leftArrowKey.isPressed) v.x -= 1;
+                    if (Raw(UnityEngine.InputSystem.Key.W) || Raw(UnityEngine.InputSystem.Key.UpArrow)) v.y += 1;
+                    if (Raw(UnityEngine.InputSystem.Key.S) || Raw(UnityEngine.InputSystem.Key.DownArrow)) v.y -= 1;
+                    if (Raw(UnityEngine.InputSystem.Key.D) || Raw(UnityEngine.InputSystem.Key.RightArrow)) v.x += 1;
+                    if (Raw(UnityEngine.InputSystem.Key.A) || Raw(UnityEngine.InputSystem.Key.LeftArrow)) v.x -= 1;
                 }
                 if (G != null) { var s = G.leftStick.ReadValue(); if (s.sqrMagnitude > v.sqrMagnitude) v = s; }
                 return Vector2.ClampMagnitude(v, 1);
@@ -199,6 +213,7 @@ namespace GangsterNeni
             {
                 Vector2 v = Vector2.zero;
                 if (M != null) v += M.delta.ReadValue() * 0.08f;
+                try { var lg = new Vector2(Input.GetAxisRaw("Mouse X"), Input.GetAxisRaw("Mouse Y")); if (v.sqrMagnitude < 0.0001f) v += lg * 2f; } catch { }
                 if (G != null) v += G.rightStick.ReadValue() * 3f;
                 return v;
             }
@@ -209,7 +224,7 @@ namespace GangsterNeni
         public static bool EnterExit => Down(UnityEngine.InputSystem.Key.F) || (!Blocked && G != null && G.buttonNorth.wasPressedThisFrame);
         public static bool Interact => AutoInteract || Down(UnityEngine.InputSystem.Key.E) || (!Blocked && G != null && G.buttonWest.wasPressedThisFrame);
         public static bool Aim => !Blocked && ((M != null && M.rightButton.isPressed) || (G != null && G.leftShoulder.isPressed));
-        public static bool Fire => !Blocked && ((M != null && M.leftButton.wasPressedThisFrame) || (G != null && G.rightShoulder.wasPressedThisFrame));
+        public static bool Fire => !Blocked && ((M != null && M.leftButton.wasPressedThisFrame) || LegacyMouseDown(0) || (G != null && G.rightShoulder.wasPressedThisFrame));
         public static bool Radio => Down(UnityEngine.InputSystem.Key.Q) || (!Blocked && G != null && G.dpad.right.wasPressedThisFrame);
         public static bool Horn => Key(UnityEngine.InputSystem.Key.H) || (!Blocked && G != null && G.leftStickButton.isPressed);
         public static bool Reset => Down(UnityEngine.InputSystem.Key.R) || (!Blocked && G != null && G.dpad.down.wasPressedThisFrame);

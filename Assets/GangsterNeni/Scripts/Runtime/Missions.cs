@@ -36,6 +36,7 @@ namespace GangsterNeni
             m.steps.Add(new MissionStep { type = StepType.Interact, text = "Buy a kürtőskalács at the stall (E).", radius = 7f });
             m.steps.Add(new MissionStep { type = StepType.PlayCutscene, cutscene = "chimney", time = 5f, addHeat = 3f });
             m.steps.Add(new MissionStep { type = StepType.Deliver, text = "SUGAR RUSH! Nitro (Shift) over the Chain Bridge to Buda!", lat = 47.49875, lon = 19.04090, radius = 45f });
+            m.steps.Add(new MissionStep { type = StepType.Deliver, text = "Bring the kürtőskalács home to Néni at the Cognition × Unity venue (F1).", placeKey = "F1", radius = 60f });
             return m;
         }
     }

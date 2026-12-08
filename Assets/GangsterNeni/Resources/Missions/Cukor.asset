@@ -79,3 +79,12 @@ MonoBehaviour:
     time: 0
     cutscene: 
     addHeat: 0
+  - type: 4
+    text: "Bring the k\xFCrt\u0151skal\xE1cs home to N\xE9ni at the Cognition \xD7 Unity venue (F1)."
+    placeKey: F1
+    lat: 0
+    lon: 0
+    radius: 60
+    time: 0
+    cutscene: 
+    addHeat: 0

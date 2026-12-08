@@ -20,7 +20,7 @@ namespace GangsterNeni
 
         public static readonly Place[] Places =
         {
-            new Place("F1", "Puzl CowOrKing, Lajos utca", 47.535050, 19.043050, 47.535300, 19.042400, "Loading Óbuda... the trams are on time, so this is clearly a simulation."),
+            new Place("F1", "Puzl CowOrKing, Lajos utca", 47.539000, 19.039000, 47.539300, 19.038400, "Loading Óbuda... the trams are on time, so this is clearly a simulation."),
             new Place("F2", "Margaret Bridge", 47.514004, 19.045758, 47.5135, 19.0480, "Margaret Bridge: built 1876. CJ's car insurance: expired 1992."),
             new Place("F3", "Hungarian Parliament", 47.507600, 19.047400, 47.507100, 19.045600, "Parliament has 691 rooms. CJ has been told to wait outside all of them."),
             new Place("F4", "St Stephen's Basilica Christmas Market", 47.500850, 19.052350, 47.500815, 19.054015, "Chimney cake: a cylinder of sugar. Also a valid weapon in Hungary."),

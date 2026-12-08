@@ -76,6 +76,8 @@ namespace GangsterNeni
                 hero.car.Place(bp + Vector3.up * 1.2f, Quaternion.LookRotation(bd));
             }
             yield return AutoDrive(16f, goal, true);
+            yield return WaitTravel(0);
+            yield return AutoDrive(8f, Geo.Flat(Geo.Places[0].lat, Geo.Places[0].lon), true);
             In.AutoOn = false;
         }
     }

@@ -93,14 +93,14 @@ namespace GangsterNeni
                     foreach (var (w, i) in l)
                     {
                         var n = wayNodes[w][i];
-                        if (requireHeight && float.IsNaN(n.h)) continue;
+                        if (requireHeight && (float.IsNaN(n.h) || float.IsInfinity(n.h))) continue;
                         if (nameFilter != null && !ways[w].n.Contains(nameFilter)) continue;
                         if (ways[w].t == "service" && nameFilter == null) continue;
                         float d = (n.xz - new Vector2(pos.x, pos.z)).sqrMagnitude;
                         if (d < best)
                         {
                             best = d; found = true;
-                            point = new Vector3(n.xz.x, float.IsNaN(n.h) ? 0 : n.h, n.xz.y);
+                            point = new Vector3(n.xz.x, float.IsNaN(n.h) || float.IsInfinity(n.h) ? 0 : n.h, n.xz.y);
                             var nodes = wayNodes[w]; int j = i < nodes.Length - 1 ? i + 1 : i - 1;
                             var d2 = nodes[j].xz - n.xz; if (j < i) d2 = -d2;
                             dir = new Vector3(d2.x, 0, d2.y).normalized;
@@ -140,6 +140,7 @@ namespace GangsterNeni
                         part[i].h = r.sampleSuccess[i] ? Geo.ToUnity(r.longitudeLatitudeHeightPositions[i].y, r.longitudeLatitudeHeightPositions[i].x, r.longitudeLatitudeHeightPositions[i].z).y : float.NaN;
                 }
                 foreach (var n in part) if (float.IsNaN(n.h)) n.h = float.NegativeInfinity; // mark failed; filled by neighbours
+                foreach (var n in part) if (!float.IsInfinity(n.h) && (n.h < -80f || n.h > 400f)) n.h = float.NegativeInfinity;
                 sampledCount += part.Count;
             }
             BuildAround(pos, radius + 50);
@@ -169,7 +170,7 @@ namespace GangsterNeni
             bool any = false;
             for (int i = 0; i < n; i++) { h[i] = nodes[i].h; if (!float.IsNaN(h[i]) && !float.IsInfinity(h[i])) any = true; }
             for (int i = 0; i < n; i++) if (float.IsNaN(nodes[i].h)) return; // not sampled yet
-            if (!any) { if (!flatFallback) return; for (int i = 0; i < n; i++) h[i] = 0; }
+            if (!any) { for (int i = 0; i < n; i++) { h[i] = 0; nodes[i].h = 0; } }
             // fill failed samples from neighbours
             for (int i = 0; i < n; i++) if (float.IsInfinity(h[i])) { int a = i - 1; while (a >= 0 && float.IsInfinity(h[a])) a--; int b = i + 1; while (b < n && float.IsInfinity(h[b])) b++; h[i] = a >= 0 && b < n ? (h[a] + h[b]) / 2 : a >= 0 ? h[a] : b < n ? h[b] : 0; }
             // median filter (removes parked cars / trees / lamps melted into the mesh)

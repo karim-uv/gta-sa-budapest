@@ -33,6 +33,7 @@ namespace GangsterNeni
             Hud.I.loading = null;
             if (!roads.Nearest(spot, out var rp, out var dir)) { rp = spot; dir = Vector3.forward; }
             Vector3 side = Vector3.Cross(Vector3.up, dir).normalized;
+            floorY = rp.y; MakeFloor(rp);
             hero = Hero.Create(rp + side * 6f + Vector3.up * 1.2f);
             hero.transform.rotation = Quaternion.LookRotation(-side);
             bravura = CarFactory.Make(rp + dir * 10f + side * 1.8f + Vector3.up * 1f, Quaternion.LookRotation(dir), "Bravura", new Color(0.35f, 0.42f, 0.22f));
@@ -75,8 +76,32 @@ namespace GangsterNeni
             car.gameObject.AddComponent<CarAI>();
         }
 
+        GameObject floor; float floorY, floorT;
+        void MakeFloor(Vector3 at)
+        {
+            floor = new GameObject("SafetyFloor"); floor.layer = Layers.Roads;
+            var bc = floor.AddComponent<BoxCollider>(); bc.size = new Vector3(600f, 1f, 600f);
+            floor.transform.position = new Vector3(at.x, at.y - 0.9f, at.z);
+        }
+        void KeepFloor()
+        {
+            if (!hero || !floor) return;
+            Transform t = hero.car ? hero.car.transform : hero.transform;
+            Vector3 me = t.position;
+            if ((floorT -= Time.deltaTime) < 0) { floorT = 0.5f; if (roads && roads.Nearest(me, out var rp, out _) && Vector3.Distance(new Vector3(rp.x, 0, rp.z), new Vector3(me.x, 0, me.z)) < 60f) floorY = rp.y; }
+            floor.transform.position = new Vector3(me.x, floorY - 0.9f, me.z);
+            if (me.y < floorY - 25f || float.IsNaN(me.y) || float.IsInfinity(me.y))
+            {
+                Vector3 p = new Vector3(float.IsNaN(me.x) ? 0 : me.x, floorY + 2f, float.IsNaN(me.z) ? 0 : me.z);
+                if (hero.car) hero.car.Place(p, Quaternion.LookRotation(Vector3.ProjectOnPlane(t.forward, Vector3.up).normalized + Vector3.forward * 0.001f));
+                else { hero.cc.enabled = false; hero.transform.position = p; hero.cc.enabled = true; }
+            }
+            if (bravura && !bravura.playerDriven && bravura.transform.position.y < floorY - 25f) bravura.Place(new Vector3(bravura.transform.position.x, floorY + 2f, bravura.transform.position.z), Quaternion.identity);
+        }
+
         void Update()
         {
+            KeepFloor();
             if (In.Pause && introDone) { paused = !paused; Time.timeScale = paused ? 0 : 1; In.Blocked = paused; AudioListener.pause = paused; if (Hud.I) Hud.I.paused = paused; }
             if (!introDone || paused) return;
             for (int i = 0; i < 6; i++) if (In.DownRaw(Key.F1 + i) && !busy) StartCoroutine(FastTravel(i));

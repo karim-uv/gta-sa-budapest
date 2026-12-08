@@ -160,6 +160,7 @@ namespace GangsterNeni
         static Mouse M => Mouse.current;
         static Gamepad G => Gamepad.current;
         public static bool Blocked;
+        public static bool AutoOn, AutoNitro, AutoInteract; public static float AutoThrottle, AutoSteer;
         public static bool Key(Key k) => !Blocked && K != null && K[k].isPressed;
         public static bool Down(Key k) => !Blocked && K != null && K[k].wasPressedThisFrame;
         public static bool DownRaw(Key k) => K != null && K[k].wasPressedThisFrame;
@@ -185,12 +186,13 @@ namespace GangsterNeni
             get
             {
                 if (Blocked) return 0;
+                if (AutoOn) return AutoThrottle;
                 float t = Move.y;
                 if (G != null) { float g = G.rightTrigger.ReadValue() - G.leftTrigger.ReadValue(); if (Mathf.Abs(g) > Mathf.Abs(t)) t = g; }
                 return t;
             }
         }
-        public static float Steer => Move.x;
+        public static float Steer => AutoOn ? AutoSteer : Move.x;
         public static Vector2 Look
         {
             get
@@ -201,11 +203,11 @@ namespace GangsterNeni
                 return v;
             }
         }
-        public static bool Sprint => Key(UnityEngine.InputSystem.Key.LeftShift) || (!Blocked && G != null && G.buttonSouth.isPressed);
+        public static bool Sprint => (AutoOn && AutoNitro) || Key(UnityEngine.InputSystem.Key.LeftShift) || (!Blocked && G != null && G.buttonSouth.isPressed);
         public static bool Handbrake => Key(UnityEngine.InputSystem.Key.Space) || (!Blocked && G != null && G.buttonEast.isPressed);
         public static bool Jump => Down(UnityEngine.InputSystem.Key.Space) || (!Blocked && G != null && G.buttonEast.wasPressedThisFrame);
         public static bool EnterExit => Down(UnityEngine.InputSystem.Key.F) || (!Blocked && G != null && G.buttonNorth.wasPressedThisFrame);
-        public static bool Interact => Down(UnityEngine.InputSystem.Key.E) || (!Blocked && G != null && G.buttonWest.wasPressedThisFrame);
+        public static bool Interact => AutoInteract || Down(UnityEngine.InputSystem.Key.E) || (!Blocked && G != null && G.buttonWest.wasPressedThisFrame);
         public static bool Aim => !Blocked && ((M != null && M.rightButton.isPressed) || (G != null && G.leftShoulder.isPressed));
         public static bool Fire => !Blocked && ((M != null && M.leftButton.wasPressedThisFrame) || (G != null && G.rightShoulder.wasPressedThisFrame));
         public static bool Radio => Down(UnityEngine.InputSystem.Key.Q) || (!Blocked && G != null && G.dpad.right.wasPressedThisFrame);

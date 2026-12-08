@@ -104,6 +104,7 @@ namespace GangsterNeni
             KeepFloor();
             if (In.Pause && introDone) { paused = !paused; Time.timeScale = paused ? 0 : 1; In.Blocked = paused; AudioListener.pause = paused; if (Hud.I) Hud.I.paused = paused; }
             if (!introDone || paused) return;
+            if (!autoStarted && (In.DownRaw(Key.F11) || PlayerPrefs.GetInt("GN_AutoDemo", 0) == 1)) { autoStarted = true; PlayerPrefs.SetInt("GN_AutoDemo", 0); StartCoroutine(AutoPilot()); }
             for (int i = 0; i < 6; i++) if (In.DownRaw(Key.F1 + i) && !busy) StartCoroutine(FastTravel(i));
             if (In.DownRaw(Key.F9) && roads) roads.SetVisible(!roads.visibleRoads);
             if (In.DownRaw(Key.F7) && tiles) { Fidelity.Current = (FidelityPreset)(((int)Fidelity.Current + 1) % 3); Fidelity.Apply(tiles, Fidelity.Current); Hud.I.Subtitle("Fidelity: " + Fidelity.Current, 2f); }

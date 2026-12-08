@@ -87,6 +87,13 @@ namespace GangsterNeni.EditorTools
             EditorApplication.delayCall += () => EditorApplication.isPlaying = true;
         }
 
+        [MenuItem("Tools/Gangster Neni/Play Auto Demo")]
+        public static void PlayAutoDemo()
+        {
+            PlayerPrefs.SetInt("GN_AutoDemo", 1); PlayerPrefs.Save();
+            if (!EditorApplication.isPlaying) PlayNow();
+        }
+
         static string[] Scenes => new[] { ScenePath };
 
         [MenuItem("Tools/Gangster Neni/Build Mac (Mono)")]

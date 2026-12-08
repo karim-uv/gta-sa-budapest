@@ -81,6 +81,12 @@ namespace GangsterNeni.EditorTools
             AssetDatabase.CreateAsset(Missions.BuildSugar(), p);
         }
 
+        public static void PlayNow()
+        {
+            EditorSceneManager.OpenScene(ScenePath);
+            EditorApplication.delayCall += () => EditorApplication.isPlaying = true;
+        }
+
         static string[] Scenes => new[] { ScenePath };
 
         [MenuItem("Tools/Gangster Neni/Build Mac (Mono)")]

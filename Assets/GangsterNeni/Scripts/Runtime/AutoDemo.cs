@@ -10,13 +10,23 @@ namespace GangsterNeni
 
         IEnumerator AutoDrive(float secs, Vector3? target = null, bool nitroOn = false)
         {
-            In.AutoOn = true; In.AutoNitro = nitroOn;
+            In.AutoOn = true; In.AutoNitro = nitroOn; float stuck = 0;
             for (float t = 0; t < secs; t += Time.deltaTime)
             {
                 if (!hero || !hero.car) break;
                 hero.car.health = 100f;
                 var c = hero.car.transform;
-                if (target.HasValue && FlatDist(c.position, target.Value) < 30f) break; Vector3 aim;
+                if (target.HasValue && FlatDist(c.position, target.Value) < 30f) break;
+                stuck = hero.car.rb.linearVelocity.magnitude < 3f ? stuck + Time.deltaTime : 0;
+                if (stuck > 1.5f)
+                {
+                    stuck = 0; Vector3 dir = target.HasValue ? target.Value - c.position : c.forward; dir.y = 0; dir.Normalize();
+                    Vector3 hop = c.position + dir * 30f; float hy = c.position.y;
+                    if (roads && roads.Nearest(hop, out var hp, out _) && FlatDist(hp, hop) < 25f) hy = hp.y;
+                    hero.car.Place(new Vector3(hop.x, hy + 1.5f, hop.z), Quaternion.LookRotation(dir));
+                    yield return null; continue;
+                }
+                Vector3 aim;
                 if (target.HasValue) aim = target.Value;
                 else if (roads && roads.Nearest(c.position + c.forward * 25f, out var p, out var d)) aim = p + (Vector3.Dot(d, c.forward) < 0 ? -d : d) * 10f;
                 else aim = c.position + c.forward * 20f;

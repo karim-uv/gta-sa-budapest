@@ -2,6 +2,13 @@
 
 Third-person open-world driving comedy in Unity 6.6 (6000.6.12f1, URP), set in the real Budapest using **streamed** Google Photorealistic 3D Tiles via Cesium for Unity. Built live for the Devin × Unity meetup, Budapest, 8 Dec 2026. SA-style parody with original assets only — see `ASSETS.md`.
 
+## Showcase
+
+**[Watch the full gameplay run (MP4)](https://github.com/karim-uv/gta-sa-budapest/releases/download/v1.0-hackathon/gangster-neni-budapest-gameplay.mp4)**: the complete "Cukor" mission, from carjack to MISSION PASSED, in streamed photoreal Budapest. All assets are on the [v1.0-hackathon release](https://github.com/karim-uv/gta-sa-budapest/releases/tag/v1.0-hackathon).
+
+![Mission passed](https://github.com/karim-uv/gta-sa-budapest/releases/download/v1.0-hackathon/mission-passed.png)
+![Streaming Budapest in Unity 6.6](https://github.com/karim-uv/gta-sa-budapest/releases/download/v1.0-hackathon/budapest-streaming.png)
+
 ## Run on Mac (5 steps)
 1. `git lfs install && git clone https://github.com/karim-uv/gta-sa-budapest && cd gta-sa-budapest && git lfs pull`
 2. Token: `echo "YOUR_CESIUM_ION_TOKEN" > cesium_token.txt` in the project root (git-ignored, never commit it). The token needs access to asset 2275207 (Google Photorealistic 3D Tiles) in your Cesium ion account.

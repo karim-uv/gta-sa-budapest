@@ -4,10 +4,10 @@ Third-person open-world driving comedy in Unity 6.6 (6000.6.12f1, URP), set in t
 
 ## Showcase
 
-**[Watch the full gameplay run (MP4)](https://github.com/karim-uv/gta-sa-budapest/releases/download/v1.0-hackathon/gangster-neni-budapest-gameplay.mp4)**: the complete "Cukor" mission, from carjack to MISSION PASSED, in streamed photoreal Budapest. All assets are on the [v1.0-hackathon release](https://github.com/karim-uv/gta-sa-budapest/releases/tag/v1.0-hackathon).
+**[Watch the full gameplay run (MP4)](media/gangster-neni-budapest-gameplay.mp4)**: the complete "Cukor" mission, from carjack to MISSION PASSED, in streamed photoreal Budapest.
 
-![Mission passed](https://github.com/karim-uv/gta-sa-budapest/releases/download/v1.0-hackathon/mission-passed.png)
-![Streaming Budapest in Unity 6.6](https://github.com/karim-uv/gta-sa-budapest/releases/download/v1.0-hackathon/budapest-streaming.png)
+![Mission passed](media/mission-passed.png)
+![Streaming Budapest in Unity 6.6](media/budapest-streaming.png)
 
 ## Run on Mac (5 steps)
 1. `git lfs install && git clone https://github.com/karim-uv/gta-sa-budapest && cd gta-sa-budapest && git lfs pull`
